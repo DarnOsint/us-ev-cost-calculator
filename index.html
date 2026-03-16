@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US EV Cost Calculator 2025 — Federal Tax Credit & Savings Estimator</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Free US EV cost calculator for 2025. Calculate your federal EV tax credit (up to $7,500), state incentives, electricity vs gas savings, and 5-year total cost of ownership. Works for Tesla, Chevy Bolt, Ford, Rivian, Hyundai, Kia, VW, and BMW EVs." />
+  <meta name="keywords" content="us ev cost calculator 2025, federal ev tax credit calculator, electric car savings calculator usa, EV vs gas cost comparison, IRA ev tax credit eligibility, state ev incentive calculator, electric vehicle total cost of ownership, EV break even calculator, best electric cars 2025, ev savings estimator" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://DarnOsint.github.io/us-ev-cost-calculator" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="US EV Cost Calculator 2025 — Federal Tax Credit & Savings" />
+  <meta property="og:description" content="Calculate your real EV savings including the 2025 federal tax credit (up to $7,500), state rebates, fuel savings, and 5-year TCO. Free tool." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/us-ev-cost-calculator" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="US EV Cost Calculator 2025" />
+  <meta name="twitter:description" content="Free calculator: federal EV tax credit, state incentives, 5-year cost of ownership." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "US EV Cost Calculator 2025",
+    "url": "https://DarnOsint.github.io/us-ev-cost-calculator",
+    "description": "Calculate federal EV tax credits, state incentives, fuel savings, and 5-year total cost of ownership for electric vehicles in the USA.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <div>
+            <h1 class="site-title">US EV Cost Calculator</h1>
+            <p class="site-subtitle">2025 Federal Tax Credit &amp; Savings Estimator</p>
+          </div>
+        </div>
+        <div class="header-badge">Free Tool</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- Donation Banner -->
+    <div class="donate-banner">
+      <span class="donate-icon">💖</span>
+      <div class="donate-text">
+        <strong>Support This Free Tool</strong> — If it saved you time or money, consider a small donation!
+        <div class="donate-addresses">
+          <span class="donate-crypto"><strong>BTC:</strong> <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code></span>
+          <span class="donate-crypto"><strong>SOL:</strong> <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="calculator-layout">
+
+      <!-- LEFT: Inputs -->
+      <section class="card inputs-card">
+        <h2 class="card-title">Your Vehicle &amp; Usage</h2>
+
+        <!-- EV Model -->
+        <div class="form-group">
+          <label for="evModel">Electric Vehicle Model</label>
+          <select id="evModel" onchange="onModelChange()">
+            <optgroup label="Tesla">
+              <option value="tesla_model3">Tesla Model 3 (Standard Range) — $40,240</option>
+              <option value="tesla_model3_lr">Tesla Model 3 (Long Range) — $47,240</option>
+              <option value="tesla_modely">Tesla Model Y (RWD) — $44,990</option>
+              <option value="tesla_modely_lr">Tesla Model Y (Long Range) — $49,990</option>
+              <option value="tesla_modelx">Tesla Model X — $79,990</option>
+              <option value="tesla_models">Tesla Model S — $74,990</option>
+            </optgroup>
+            <optgroup label="Chevrolet">
+              <option value="chevy_bolt">Chevy Bolt EV — $26,500</option>
+              <option value="chevy_equinox">Chevy Equinox EV — $34,995</option>
+            </optgroup>
+            <optgroup label="Ford">
+              <option value="ford_mache">Ford Mustang Mach-E — $42,995</option>
+              <option value="ford_f150">Ford F-150 Lightning — $59,995</option>
+            </optgroup>
+            <optgroup label="Rivian">
+              <option value="rivian_r1t">Rivian R1T — $69,900</option>
+              <option value="rivian_r1s">Rivian R1S — $75,900</option>
+            </optgroup>
+            <optgroup label="Hyundai / Kia">
+              <option value="hyundai_ioniq6">Hyundai Ioniq 6 — $38,615</option>
+              <option value="kia_ev6">Kia EV6 — $42,600</option>
+            </optgroup>
+            <optgroup label="Volkswagen">
+              <option value="vw_id4">VW ID.4 — $38,995</option>
+            </optgroup>
+            <optgroup label="BMW">
+              <option value="bmw_ix">BMW iX — $87,100</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- EV specs display -->
+        <div class="ev-specs-bar" id="evSpecsBar">
+          <div class="spec-pill"><span class="spec-label">MSRP</span><span class="spec-val" id="specMsrp">—</span></div>
+          <div class="spec-pill"><span class="spec-label">Range</span><span class="spec-val" id="specRange">—</span></div>
+          <div class="spec-pill"><span class="spec-label">Efficiency</span><span class="spec-val" id="specEff">—</span></div>
+          <div class="spec-pill"><span class="spec-label">MPGe</span><span class="spec-val" id="specMpge">—</span></div>
+          <div class="spec-pill credit-pill" id="creditPill"><span class="spec-label">Fed Credit</span><span class="spec-val" id="specCredit">—</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- State -->
+        <div class="form-group">
+          <label for="userState">Your State</label>
+          <select id="userState" onchange="calculate()">
+            <option value="AL">Alabama — $0.1329/kWh</option>
+            <option value="AK">Alaska — $0.2337/kWh</option>
+            <option value="AZ">Arizona — $0.1301/kWh</option>
+            <option value="AR">Arkansas — $0.1044/kWh</option>
+            <option value="CA">California — $0.2785/kWh ★ $2,000 rebate</option>
+            <option value="CO">Colorado — $0.1254/kWh ★ $5,000 rebate</option>
+            <option value="CT">Connecticut — $0.2399/kWh</option>
+            <option value="DE">Delaware — $0.1298/kWh</option>
+            <option value="FL">Florida — $0.1266/kWh</option>
+            <option value="GA">Georgia — $0.1258/kWh</option>
+            <option value="HI">Hawaii — $0.3869/kWh</option>
+            <option value="ID">Idaho — $0.1068/kWh</option>
+            <option value="IL">Illinois — $0.1373/kWh ★ $4,000 rebate</option>
+            <option value="IN">Indiana — $0.1288/kWh</option>
+            <option value="IA">Iowa — $0.1136/kWh</option>
+            <option value="KS">Kansas — $0.1213/kWh</option>
+            <option value="KY">Kentucky — $0.1101/kWh</option>
+            <option value="LA">Louisiana — $0.1041/kWh</option>
+            <option value="ME">Maine — $0.2118/kWh</option>
+            <option value="MD">Maryland — $0.1491/kWh ★ $3,000 rebate</option>
+            <option value="MA">Massachusetts — $0.2458/kWh ★ $3,500 rebate</option>
+            <option value="MI">Michigan — $0.1795/kWh</option>
+            <option value="MN">Minnesota — $0.1379/kWh ★ $2,500 rebate</option>
+            <option value="MS">Mississippi — $0.1109/kWh</option>
+            <option value="MO">Missouri — $0.1182/kWh</option>
+            <option value="MT">Montana — $0.1217/kWh</option>
+            <option value="NE">Nebraska — $0.1095/kWh</option>
+            <option value="NV">Nevada — $0.1214/kWh</option>
+            <option value="NH">New Hampshire — $0.2250/kWh</option>
+            <option value="NJ">New Jersey — $0.1741/kWh ★ $4,000 rebate</option>
+            <option value="NM">New Mexico — $0.1342/kWh</option>
+            <option value="NY" selected>New York — $0.2163/kWh ★ $2,000 rebate</option>
+            <option value="NC">North Carolina — $0.1237/kWh</option>
+            <option value="ND">North Dakota — $0.1075/kWh</option>
+            <option value="OH">Ohio — $0.1371/kWh</option>
+            <option value="OK">Oklahoma — $0.1115/kWh</option>
+            <option value="OR">Oregon — $0.1308/kWh ★ $2,500 rebate</option>
+            <option value="PA">Pennsylvania — $0.1487/kWh</option>
+            <option value="RI">Rhode Island — $0.2298/kWh</option>
+            <option value="SC">South Carolina — $0.1378/kWh</option>
+            <option value="SD">South Dakota — $0.1190/kWh</option>
+            <option value="TN">Tennessee — $0.1183/kWh</option>
+            <option value="TX">Texas — $0.1278/kWh ★ $2,500 rebate</option>
+            <option value="UT">Utah — $0.1072/kWh ★ $1,500 rebate</option>
+            <option value="VT">Vermont — $0.2019/kWh ★ $4,000 rebate</option>
+            <option value="VA">Virginia — $0.1345/kWh ★ $2,500 rebate</option>
+            <option value="WA">Washington — $0.1078/kWh ★ $2,500 rebate</option>
+            <option value="WV">West Virginia — $0.1221/kWh</option>
+            <option value="WI">Wisconsin — $0.1567/kWh</option>
+            <option value="WY">Wyoming — $0.1163/kWh</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Current Vehicle -->
+        <h3 class="section-label">Your Current Gas Vehicle</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="currentMpg">Current Car MPG</label>
+            <div class="input-with-unit">
+              <input type="number" id="currentMpg" value="28" min="5" max="80" oninput="calculate()" />
+              <span class="unit">MPG</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="gasPrice">Gas Price</label>
+            <div class="input-with-unit">
+              <span class="unit prefix">$</span>
+              <input type="number" id="gasPrice" value="3.50" min="1" max="10" step="0.01" oninput="calculate()" />
+              <span class="unit">/gal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="annualMiles">Annual Miles Driven</label>
+          <div class="input-with-unit">
+            <input type="number" id="annualMiles" value="12000" min="1000" max="100000" step="500" oninput="calculate()" />
+            <span class="unit">miles/yr</span>
+          </div>
+          <input type="range" id="annualMilesSlider" min="1000" max="60000" step="500" value="12000"
+            oninput="document.getElementById('annualMiles').value=this.value; calculate()" class="range-slider" />
+          <div class="range-labels"><span>1k</span><span>60k</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Income & Tax -->
+        <h3 class="section-label">Tax Credit Eligibility</h3>
+
+        <div class="form-group">
+          <label for="filingStatus">Filing Status</label>
+          <select id="filingStatus" onchange="calculate()">
+            <option value="single">Single / Married Filing Separately</option>
+            <option value="joint">Married Filing Jointly / Surviving Spouse</option>
+            <option value="head">Head of Household</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="agi">Adjusted Gross Income (AGI)</label>
+          <div class="input-with-unit">
+            <span class="unit prefix">$</span>
+            <input type="number" id="agi" value="90000" min="0" max="1000000" step="1000" oninput="calculate()" />
+          </div>
+          <p class="field-hint">Used only to check IRA income limits. Not stored or transmitted.</p>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="usedEv" onchange="calculate()" />
+            &nbsp;I'm buying a <strong>used</strong> EV (credit up to $4,000)
+          </label>
+        </div>
+
+        <button class="btn-calculate" onclick="calculate()">Calculate My Savings ⚡</button>
+      </section>
+
+      <!-- RIGHT: Results -->
+      <section class="results-section">
+
+        <!-- Credit Status Card -->
+        <div class="card credit-card" id="creditCard">
+          <div class="credit-header">
+            <div>
+              <div class="credit-label">Federal EV Tax Credit</div>
+              <div class="credit-amount" id="creditAmount">$7,500</div>
+            </div>
+            <div class="credit-badge" id="creditBadge">Eligible</div>
+          </div>
+          <div class="credit-details" id="creditDetails"></div>
+          <div class="state-incentive-row" id="stateIncentiveRow"></div>
+        </div>
+
+        <!-- Cost Summary Cards -->
+        <div class="summary-grid">
+          <div class="card mini-card">
+            <div class="mini-label">EV Effective Price</div>
+            <div class="mini-value" id="effectivePrice">—</div>
+            <div class="mini-sub">After all credits</div>
+          </div>
+          <div class="card mini-card">
+            <div class="mini-label">Annual Fuel Savings</div>
+            <div class="mini-value green" id="annualFuelSavings">—</div>
+            <div class="mini-sub">Electricity vs. gas</div>
+          </div>
+          <div class="card mini-card">
+            <div class="mini-label">Annual Maintenance Savings</div>
+            <div class="mini-value green" id="annualMaintSavings">~$1,000</div>
+            <div class="mini-sub">EV vs. gas vehicle</div>
+          </div>
+          <div class="card mini-card">
+            <div class="mini-label">MPGe Equivalent</div>
+            <div class="mini-value" id="mpgeVal">—</div>
+            <div class="mini-sub">Miles per gallon equiv.</div>
+          </div>
+        </div>
+
+        <!-- 5-Year TCO -->
+        <div class="card tco-card">
+          <h2 class="card-title">5-Year Total Cost of Ownership</h2>
+          <div class="tco-comparison">
+            <div class="tco-col">
+              <div class="tco-col-header ev-header">Electric Vehicle</div>
+              <div class="tco-row"><span>Purchase Price</span><span id="tcoEvPurchase">—</span></div>
+              <div class="tco-row"><span>Fed + State Credits</span><span class="green" id="tcoEvCredits">—</span></div>
+              <div class="tco-row"><span>5-Yr Electricity</span><span id="tcoEvElec">—</span></div>
+              <div class="tco-row"><span>5-Yr Maintenance</span><span id="tcoEvMaint">—</span></div>
+              <div class="tco-row"><span>5-Yr Insurance</span><span id="tcoEvIns">—</span></div>
+              <div class="tco-total-row"><span>5-Year Total</span><span id="tcoEvTotal">—</span></div>
+            </div>
+            <div class="tco-vs">VS</div>
+            <div class="tco-col">
+              <div class="tco-col-header gas-header">Gas Vehicle</div>
+              <div class="tco-row"><span>Purchase Price</span><span id="tcoGasPurchase">—</span></div>
+              <div class="tco-row"><span>Credits</span><span>$0</span></div>
+              <div class="tco-row"><span>5-Yr Gas</span><span id="tcoGasFuel">—</span></div>
+              <div class="tco-row"><span>5-Yr Maintenance</span><span id="tcoGasMaint">—</span></div>
+              <div class="tco-row"><span>5-Yr Insurance</span><span id="tcoGasIns">—</span></div>
+              <div class="tco-total-row"><span>5-Year Total</span><span id="tcoGasTotal">—</span></div>
+            </div>
+          </div>
+          <div class="tco-verdict" id="tcoVerdict"></div>
+        </div>
+
+        <!-- Break-Even -->
+        <div class="card breakeven-card">
+          <h2 class="card-title">Break-Even Analysis</h2>
+          <div class="breakeven-content" id="breakevenContent">
+            <div class="breakeven-timeline" id="breakevenTimeline"></div>
+            <div class="breakeven-detail" id="breakevenDetail"></div>
+          </div>
+        </div>
+
+        <!-- Fuel Cost Chart -->
+        <div class="card chart-card">
+          <h2 class="card-title">Annual Cost Breakdown</h2>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> Estimates are based on 2025 IRS guidelines, EIA electricity data, and manufacturer specs. Actual savings may vary. Tax credit eligibility depends on your final tax liability. Consult a tax professional for personalized advice. MSRP caps and income limits are subject to IRS rule changes.
+        </div>
+
+        <!-- Donate Footer -->
+        <div class="card donate-footer-card">
+          <div class="donate-footer-inner">
+            <span class="donate-heart">💖</span>
+            <div>
+              <strong>Found this useful? Support the project!</strong>
+              <div class="donate-addresses">
+                <span class="donate-crypto"><strong>BTC:</strong> <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code></span>
+                <span class="donate-crypto"><strong>SOL:</strong> <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>US EV Cost Calculator 2025 &mdash; Open source &amp; free forever &mdash;
+        <a href="https://github.com/DarnOsint/us-ev-cost-calculator" target="_blank" rel="noopener">GitHub</a>
+        &mdash; MIT License &mdash; Data sources: IRS, EIA, DOE fueleconomy.gov
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

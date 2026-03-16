@@ -1,0 +1,690 @@
+/* ===========================
+   US EV Cost Calculator 2025
+   Dark Theme — Mobile First
+   =========================== */
+
+:root {
+  --bg-primary:    #0f172a;
+  --bg-secondary:  #1e293b;
+  --bg-card:       #1e293b;
+  --bg-card-hover: #253047;
+  --border:        #334155;
+  --border-light:  #475569;
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:    #64748b;
+  --accent:        #3b82f6;
+  --accent-hover:  #2563eb;
+  --accent-glow:   rgba(59, 130, 246, 0.15);
+  --green:         #22c55e;
+  --green-bg:      rgba(34, 197, 94, 0.1);
+  --red:           #ef4444;
+  --yellow:        #f59e0b;
+  --yellow-bg:     rgba(245, 158, 11, 0.1);
+  --ev-color:      #3b82f6;
+  --gas-color:     #f59e0b;
+  --radius-sm:     6px;
+  --radius-md:     12px;
+  --radius-lg:     16px;
+  --shadow:        0 4px 24px rgba(0,0,0,0.4);
+  --shadow-sm:     0 2px 8px rgba(0,0,0,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ---- Layout ---- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---- Header ---- */
+.site-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 8px #3b82f6aa);
+}
+
+.site-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.site-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.header-badge {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- Donate Banner ---- */
+.donate-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: linear-gradient(135deg, #1e293b, #1a2540);
+  border: 1px solid #f59e0b55;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin: 20px 0;
+}
+
+.donate-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+
+.donate-text { font-size: 0.88rem; color: var(--text-primary); }
+
+.donate-addresses {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.donate-crypto {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.donate-crypto code {
+  background: var(--bg-primary);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.76rem;
+  color: #f59e0b;
+}
+
+/* ---- Main Layout ---- */
+.main-content { padding-bottom: 60px; }
+
+.calculator-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .calculator-layout {
+    grid-template-columns: 400px 1fr;
+    align-items: start;
+  }
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Inputs Card ---- */
+.inputs-card { position: sticky; top: 86px; }
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2394a3b8' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 20px;
+  padding-right: 36px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-with-unit:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-with-unit input {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex: 1;
+  min-width: 0;
+}
+
+.unit {
+  padding: 0 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  white-space: nowrap;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.unit.prefix {
+  border-left: none;
+  border-right: 1px solid var(--border);
+}
+
+.form-group input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+  margin-right: 4px;
+}
+
+.field-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* ---- Range Slider ---- */
+.range-slider {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ---- Section Label ---- */
+.section-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0;
+}
+
+/* ---- EV Specs Bar ---- */
+.ev-specs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.spec-pill {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.spec-label { color: var(--text-muted); }
+.spec-val { color: var(--text-primary); font-weight: 600; }
+
+.credit-pill { border-color: var(--green); }
+.credit-pill .spec-val { color: var(--green); }
+.credit-pill.ineligible { border-color: var(--red); }
+.credit-pill.ineligible .spec-val { color: var(--red); }
+
+/* ---- Calculate Button ---- */
+.btn-calculate {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent), #6366f1);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+  letter-spacing: 0.02em;
+}
+
+.btn-calculate:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(59,130,246,0.45);
+}
+
+.btn-calculate:active { transform: translateY(0); }
+
+/* ---- Results Section ---- */
+.results-section { display: flex; flex-direction: column; gap: 20px; }
+
+/* ---- Credit Card ---- */
+.credit-card {
+  background: linear-gradient(135deg, #1e293b, #1a2540);
+  border-color: #3b82f655;
+}
+
+.credit-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.credit-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.credit-amount {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.credit-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green);
+  white-space: nowrap;
+}
+
+.credit-badge.ineligible {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.credit-badge.partial {
+  background: var(--yellow-bg);
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.credit-details {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.credit-details .check { color: var(--green); }
+.credit-details .cross { color: var(--red); }
+.credit-details .warn  { color: var(--yellow); }
+
+.state-incentive-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Mini Cards Grid ---- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.mini-card {
+  padding: 18px;
+  text-align: center;
+}
+
+.mini-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.mini-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.mini-value.green { color: var(--green); }
+
+.mini-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---- TCO Card ---- */
+.tco-comparison {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.tco-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding-top: 36px;
+}
+
+.tco-col-header {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ev-header  { background: rgba(59,130,246,0.15); color: var(--ev-color); }
+.gas-header { background: rgba(245,158,11,0.15); color: var(--gas-color); }
+
+.tco-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.83rem;
+  gap: 8px;
+}
+
+.tco-row span:first-child { color: var(--text-secondary); flex: 1; }
+.tco-row span:last-child  { font-weight: 600; color: var(--text-primary); text-align: right; white-space: nowrap; }
+
+.tco-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  gap: 8px;
+}
+
+.tco-verdict {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tco-verdict.ev-wins {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.tco-verdict.gas-wins {
+  background: var(--yellow-bg);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+/* ---- Break-Even Card ---- */
+.breakeven-content { display: flex; flex-direction: column; gap: 16px; }
+
+.breakeven-timeline {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+  padding-bottom: 4px;
+}
+
+.be-year-bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.be-year-label {
+  position: absolute;
+  bottom: -22px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.breakeven-detail {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.breakeven-detail strong { color: var(--text-primary); }
+
+/* ---- Bar Chart ---- */
+.bar-chart { display: flex; flex-direction: column; gap: 14px; }
+
+.chart-row { display: flex; flex-direction: column; gap: 4px; }
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.chart-bar-wrap {
+  background: var(--bg-primary);
+  border-radius: 4px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chart-bar.ev-bar  { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+.chart-bar.gas-bar { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+
+/* ---- Disclaimer ---- */
+.disclaimer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* ---- Donate Footer Card ---- */
+.donate-footer-card {
+  border-color: #f59e0b44;
+  background: linear-gradient(135deg, #1e293b, #1c2538);
+}
+
+.donate-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.donate-heart { font-size: 1.6rem; flex-shrink: 0; }
+
+/* ---- Site Footer ---- */
+.site-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover { text-decoration: underline; }
+
+/* ---- Utility ---- */
+.green { color: var(--green) !important; }
+.red   { color: var(--red) !important; }
+.yellow { color: var(--yellow) !important; }
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card { animation: fadeIn 0.3s ease; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .site-title { font-size: 1.05rem; }
+  .inputs-card { position: static; }
+  .summary-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-value { font-size: 1.2rem; }
+  .credit-amount { font-size: 2rem; }
+  .tco-comparison { grid-template-columns: 1fr; gap: 0; }
+  .tco-vs { padding-top: 10px; padding-bottom: 10px; }
+  .form-row { grid-template-columns: 1fr; }
+  .donate-banner { flex-direction: column; gap: 8px; }
+}
+
+@media (max-width: 400px) {
+  .ev-specs-bar { gap: 6px; }
+  .spec-pill { padding: 4px 9px; font-size: 0.72rem; }
+}
